@@ -9,6 +9,7 @@ int main(void)
     /* TODO: n <= 0 なら Invalid、n >= 1 なら malloc/calloc で配列を確保して統計計算し free() する */
     if (n <= 0) {
         printf("Invalid\n");
+        return 0;
     }
     
     int *arr = malloc(sizeof(int)*n);
@@ -20,7 +21,7 @@ int main(void)
     for (int i = 0; i < n; i++) {
         scanf("%d", &arr[i]);
         if (i == 0 || arr[i] < min) min = arr[i];
-        if (i == 0 || arr[i] < max) max = arr[i];
+        if (i == 0 || arr[i] > max) max = arr[i];
         sum += arr[i];
     }
     
